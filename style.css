@@ -1,0 +1,315 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #100c0b;
+    color: white;
+}
+
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navbar {
+    height: 70px;
+    background-color: #292525;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    border-bottom: 1px solid rgba(214, 161, 138, 0.35);
+    position: relative;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 55px;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Navigation Hover */
+
+.nav-links a:hover {
+    color: #d6a18a;
+}
+
+/* Active Navigation */
+
+.nav-links a.active {
+    color: #d6a18a;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #d6a18a;
+}
+
+
+/* =========================
+   SERVICES SECTION
+========================= */
+
+.services {
+    min-height: calc(100vh - 70px);
+    padding: 30px 20px;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)),
+        url("Assets/background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.services h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: white;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.services-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+
+/* =========================
+   TABLE CONTAINER
+========================= */
+
+.table-container {
+    width: 100%;
+    height: 455px;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+table {
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0 12px;
+    background: transparent;
+}
+
+th,
+td {
+    padding: 15px 16px;
+    font-size: 14px;
+    text-align: left;
+    color: white;
+
+    border-top: 1px solid rgba(214, 161, 138, 0.20);
+    border-bottom: 1px solid rgba(214, 161, 138, 0.20);
+
+    background-color: rgba(10, 8, 7, 0.40);
+}
+
+th {
+    font-weight: 600;
+    color: #e6c4b5;
+}
+
+/* Column Widths */
+
+th:first-child,
+td:first-child {
+    width: 34%;
+}
+
+th:last-child,
+td:last-child {
+    width: 66%;
+}
+
+/* First Column */
+
+td:first-child {
+    white-space: nowrap;
+    text-align: left;
+}
+
+/* Description */
+
+td:last-child {
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* Table Hover Effect */
+
+tbody tr td {
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:hover td {
+    background-color: rgba(214, 161, 138, 0.13);
+}
+
+
+/* =========================
+   VIDEO
+========================= */
+
+.video-container {
+    width: 100%;
+    height: 443px;
+    margin-top: 12px;
+    overflow: hidden;
+
+    border: 1px solid rgba(214, 161, 138, 0.35);
+    border-radius: 6px;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .services-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .table-container {
+        height: auto;
+    }
+
+    table {
+        height: auto;
+    }
+
+    .video-container {
+        height: 350px;
+        margin-top: 0;
+    }
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: auto;
+        min-height: 70px;
+        padding: 10px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+    }
+
+    .logo img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .nav-links {
+        position: static;
+        transform: none;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .services {
+        padding: 22px 12px;
+    }
+
+    .services h1 {
+        font-size: 29px;
+        margin-bottom: 22px;
+    }
+
+    th,
+    td {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    td:first-child {
+        white-space: normal;
+    }
+
+    .video-container {
+        height: 250px;
+    }
+}
